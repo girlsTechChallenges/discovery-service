@@ -1,6 +1,2 @@
-spring:
-  application:
-    name: discovery-service
-  cloud:
-    config:
-      enabled: false
+# Arquivo bootstrap.yml não é mais necessário no Spring Boot 3.x
+# As configurações foram movidas para application.yml com spring.config.import

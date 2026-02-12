@@ -8,13 +8,17 @@ server:
   port: 8761
 
 eureka:
-  instance:
-    hostname: localhost
   client:
     register-with-eureka: false
     fetch-registry: false
     service-url:
-      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+      defaultZone: http://localhost:${server.port}/eureka/
+  server:
+    # Development: false | Production: true (para maior resiliência)
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 15000
+  instance:
+    prefer-ip-address: true
 
 management:
   endpoints:
